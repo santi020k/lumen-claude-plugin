@@ -5,57 +5,49 @@ description: Review an existing Lumen interface or proposed UI change for compon
 
 # Review a Lumen interface
 
-Review the requested surface and return actionable findings with file locations, observable
-consequences, and suggested fixes. Preserve the user's explicit review scope. A review request
-does not authorize edits or dependency upgrades.
+## Check public contracts
 
-Identify the framework and resolved installed Lumen versions. Compare them with
-`lumen_check_compatibility` when MCP is connected. Read installed public types and documentation
-when versions differ; a healthy server is not proof that its catalog matches the application.
-Without MCP, use installed types: the Astro, React, Elements, and React Native packages ship an
-`AGENTS.md` that says where each component's API lives. `lumen show <component>` covers the web catalog.
+Keep project paths, private source, personal data and credentials out of public catalog queries.
+Use `lumen_check_compatibility` with public Lumen versions. When they match, check web and Dioxus
+contracts with `lumen_get_components` or native contracts with `lumen_get_native_components`.
+For GPUI, use `lumen_get_setup` with `target: "gpui"` and verify the crate's public Rust types.
+If versions differ or the catalog is unavailable, use matching public types and documentation.
 
-Inspect public component imports and props, theme/style ownership, and the framework's setup:
-Astro runtime once, React hooks/controllers, Elements registration, Dioxus `LumenStyles` and
-`LumenTheme` once, or native providers/themes.
-Read only the matching setup reference from
-[framework contracts](../lumen-ui/references/frameworks.md) when checking adapter-specific details.
-For Astro, React, and Elements from v5, check component CSS coverage, await Astro enhancement where
-applicable, and account for lazy first interactions and navigation cleanup. Full stylesheet usage
-is supported, not automatically a defect.
-Keep source-only setup findings separate from measured route requests.
-Look for duplicate primitive implementations, incorrect compound children, raw palettes,
-application CSS that breaks public slots, and unsupported adapter APIs. When MCP is connected and
-the catalog matches the installed versions, use `lumen_validate` only for Astro, React, and Elements
-files as a first pass, then confirm each reported issue in context before listing it as a finding.
-It does not validate Dioxus Rust or native source. Inspect their compiler results and actual target
-rendering when available; never treat a web validation result as native evidence.
+## Inspect the requested surface
 
-Review actual interactions and states: keyboard/focus and dismissal, accessible names, validation,
-loading/error/empty feedback, touch targets, reduced motion, and phone/desktop layout. Use existing
-project checks and rendered evidence when permitted; distinguish source findings from verified
-behavior. Native reviews use platform semantics and `supportedPlatforms`: WidgetKit is a separate
-Swift product, Wear OS is a separate Compose artifact, and ArkUI is a pilot on ohpm. Do not
-apply iPhone or Android phone contracts to every Apple or wearable target. Use
-[the interaction checklist](../lumen-ui/references/verification.md) for the reviewed behavior;
-report unavailable checks without treating source inspection as rendered verification.
+Review only the requested surface. Leave files and dependencies unchanged. Identify the target
+platform and resolved versions. Compare the implementation with matching public types and the
+project's existing components. Distinguish source observations from rendered evidence.
 
-When the surface is a new page or a sibling app, compare it with the existing pages: root
-appearance attributes (`data-theme`, `data-lumen-preset`, `data-lumen-palette`, `data-ui-density`),
-control heights, variants and tones used for the same meaning, and spacing. `lumen_get_project` (or
-`lumen context`) lists the existing app's attributes, runtime setters and variants, and
-`lumen_validate` with `projectPath` flags values it never uses as `new-variant`. Report defaults that
-exist only in runtime code, and `aria-label` values that don't start with the element's visible text.
+Check public imports, required children, event handling and style ownership. Look for duplicate
+controls and broken fallbacks. Check Astro enhancement and cleanup, React state and focus,
+Elements registration, Dioxus styles and theme, or the native provider and target availability.
+Check the separate products for widgets and wearables.
 
-For visualization, check that the encoding answers the product question, the selected chart exists
-in the installed adapter, and its data shape preserves unique identities, missing values, and real
-zeros. Verify localized context, readable exact data, and supported keyboard inspection. Applications
-own aggregation, conversion rates, binning, and statistical policy; charts must not invent them.
+Follow the user's first task at wide and narrow widths. Compare the result with the supplied
+brief and nearby pages. Try long text, missing images and extra records. Flag a repeated layout
+or animation only when it obscures priority, separates an action from its item or delays input.
+For charts, verify missing values, real zeros, exact data and keyboard inspection.
 
-Use `lumen doctor --json` or `lumen doctor-native --json` for existing diagnostics when installed.
-Explain applicability instead of treating every advisory as a defect. Do not upload private
-source, credentials, or user data to the public catalog service.
+Report findings by impact. Give the location, affected state, observable consequence and
+smallest useful fix for each. Say when no actionable issues remain. List evidence and checks
+that could not be performed.
 
-Report only evidence-backed issues in priority order. Say when no actionable findings remain,
-list the checks performed, and identify any unverified behavior. Do not claim WCAG certification
-from an automated accessibility scan.
+## Interactions
+
+- Overlays: open from the trigger, confirm initial focus, traverse focus with the keyboard,
+  close with Escape and the visible close action, and verify focus returns to the trigger.
+  Check nested dismissal when the changed surface includes nested overlays. On native targets,
+  use the platform's supported focus and dismissal paths, including system back or remote actions.
+- Forms: verify labels and error associations, invalid submission, pending and successful
+  submission, and recovery from failure. Preserve entered values when validation fails or a
+  supplemental surface closes, unless the requested product behavior intentionally resets them.
+- Navigation and selection: verify keyboard activation, active/selected announcements, and
+  the destination or application callback. Check pointer and touch paths where supported.
+- Web `Select`: with the framework runtime enabled, verify the enhanced list, keyboard paths,
+  focus, mobile layout, and the native fallback. A missing runtime is not a reason to switch to
+  `NativeSelect`.
+- Async content: verify the relevant loading, empty, error, and recovery states. Keep retry,
+  persistence, and authorization policy in the consumer.
+- Charts: verify real zeros, missing values, unique identities, readable exact values, and
+  supported keyboard inspection. Read the visualization reference for encoding-specific checks.

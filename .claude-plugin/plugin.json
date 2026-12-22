@@ -1,14 +1,11 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "lumen-ui",
-  "version": "6.0.0",
+  "version": "7.0.0",
+  "displayName": "Lumen UI",
   "description": "Build accessible web and native interfaces from Lumen's real component contracts.",
   "author": {
-    "name": "Santiago Molina",
-    "url": "https://santi020k.com"
+    "name": "Santiago Molina"
   },
-  "homepage": "https://lumen.santi020k.com/docs/mcp",
-  "repository": "https://github.com/santi020k/lumen",
   "license": "MIT",
   "keywords": [
     "design-system",
@@ -16,10 +13,8 @@
     "mcp",
     "ui"
   ],
-  "displayName": "Lumen UI",
-  "skills": "./skills/",
-  "agents": [
-    "./agents/lumen-reviewer.md"
-  ],
-  "mcpServers": "./.mcp.json"
+  "homepage": "https://lumen.santi020k.com/docs/mcp",
+  "repository": "https://github.com/santi020k/lumen",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://lumen.santi020k.com/privacy"
 }

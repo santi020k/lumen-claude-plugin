@@ -3,45 +3,36 @@ name: lumen-migrate
 description: Plan and implement an explicitly requested Lumen version upgrade, including version-specific migration diagnostics and consumer verification. Use when updating an application's Lumen dependencies or replacing older Lumen contracts.
 ---
 
-# Migrate a Lumen consumer
+# Migrate a Lumen application
 
-Resolve the installed versions from package metadata and lock files, the requested target, the
-framework/platform, and the application's integration boundaries. Preserve existing user changes.
-Do not infer an upgrade request from ordinary UI work or pick a newer major than the user requested.
+Confirm the requested target, resolved versions, framework and affected products. Preserve
+unrelated work. For a plan, stop after describing the changes, risks and verification steps.
+Only change the application within an explicitly requested upgrade.
 
-Compare target contracts with MCP metadata using `lumen_check_compatibility`. A latest catalog is
-not the installed API. For another version, use a matching published MCP package or installed public
-types and release documentation. Verify target publication independently of workspace package metadata.
+Keep private source, project paths, personal data and credentials out of catalog queries.
+Compare public versions with `lumen_check_compatibility`. Read the matching release notes and
+verify availability of the target versions. For Lumen 6 or 7, request `lumen_get_migration`
+with `targetVersion` set to `6.0.0` or `7.0.0` before narrowing to individual packages.
+If the catalog lacks that target, use the release's published contracts.
 
-Read the migration guide and release notes for the requested source and target versions. Determine
-which preview/apply commands the target CLI actually supports; do not assume every major has the
-same automation. Read [references/v4.md](references/v4.md) for Lumen 4,
-[references/v5.md](references/v5.md) for Lumen 5, or [references/v6.md](references/v6.md) for
-Lumen 6. When MCP
-is connected, read the migration contract without a package filter before narrowing to affected
-packages so cross-package changes are not missed. A project-scoped server registers
-`lumen_get_migration` only while a Lumen dependency is on an older major; if the tool is missing,
-start the server with `--target all`. For Lumen 6, use `lumen_validate` on changed Astro,
-React, and Elements files to find removed props, exports, and icon aliases, and resolve icon
-replacements with `lumen_search_icons`. If shell execution is unavailable, inspect a
-supplied target-CLI preview and report remaining commands as unverified.
+Work through each major in order. Separate required changes from optional adoption.
 
-Apply only the reviewed migration scope. Use `--apply` for supported deterministic edits; inspect
-their diff. Use the target release manifest for individual package pins and update the lock file with the
-consumer's package manager. V5 companions can remain on v4. From Lumen 6 every package shares the
-Lumen major, but exact minor and patch pins still come from the manifest.
-Review the changed public contracts and affected consumer workarounds. Keep ambiguous expressions
-and application-owned policy for explicit review.
-Never remove a workaround until the equivalent target behavior is verified. For changed setup,
-read only the matching target from [framework contracts](../lumen-ui/references/frameworks.md).
-Retain the correct Swift product or Compose artifact for widgets and wearables. Check native
-`supportedPlatforms` before replacing an API. ArkUI pilot revisions and the React Native HarmonyOS
-preview have separate compatibility limits; an npm or catalog update does not qualify a native app.
+- For Lumen 4, use the historical migration guide and any supplied preview. The current catalog
+  has no v4 contract. Check date triggers, button activation, hidden content and native sheets.
+- For Lumen 5, use the historical guide and the Lumen 6 CLI preview. The Lumen 7 catalog
+  has no v5 contract. Check asynchronous Astro enhancement, toast timing and focus.
+  Full stylesheets remain supported. Companion packages can stay on v4.
+- For Lumen 6, every package shares the major version. Minor and patch versions may differ.
+  Review retired icons with `lumen_search_icons`, theme replacements, Card glass styling and
+  PhoneInput country options. Check dynamic names and spreads by hand. Verify native signatures
+  and Rust enum changes against the actual target.
+- For Lumen 7, complete the Lumen 6 migration first. Check moved phone, flag, icon and Elements
+  imports against the `7.0.0` contract. Verify interactions that depend on deferred loading.
+  Review static React Native icon conversions and handle dynamic names separately. Check the
+  Swift package URL, resource products, Compose add-ons and font choices. Review Dioxus font
+  features and GPUI palette types. Confirm whether MCP clients need structured results.
 
-Follow the consumer's validation policy for relevant types, tests, lint, build, and rendered
-interaction checks. Include phone/desktop and keyboard/focus for web changes; use native compilation and accessibility checks
-for native adapters. Dioxus needs Rust compilation and checks on the application's selected renderer;
-`lumen_validate` covers neither Rust nor native source. Re-run a supported migration preview only
-where that adapter has one to establish idempotence. Read
-[the interaction checklist](../lumen-ui/references/verification.md) for affected UI behavior.
-Report remaining manual findings and local versus published/deployed evidence accurately.
+Review the diff and keep workarounds until equivalent behavior is verified. Check types,
+interaction evidence, platform compilation, keyboard focus and responsive layout as applicable.
+Identify unresolved decisions and describe how to restore the prior versions and related edits
+together. Distinguish planned changes, completed edits and verified outcomes.
