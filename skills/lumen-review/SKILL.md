@@ -22,7 +22,10 @@ project's existing components. Distinguish source observations from rendered evi
 Check public imports, required children, event handling and style ownership. Look for duplicate
 controls and broken fallbacks. Check Astro enhancement and cleanup, React state and focus,
 Elements registration, Dioxus styles and theme, or the native provider and target availability.
-Check the separate products for widgets and wearables.
+Check the separate products for widgets and wearables. Flag hand-written form labels, errors or
+pending state that `Form` and `Field` already provide, and deprecated components such as
+`Particles`, `Affix` or `Note` in new work. Check that dot and scroll effects keep content
+readable without scripts, under reduced motion and in forced colors.
 
 Follow the user's first task at wide and narrow widths. Compare the result with the supplied
 brief and nearby pages. Try long text, missing images and extra records. Flag a repeated layout
@@ -51,3 +54,9 @@ that could not be performed.
   persistence, and authorization policy in the consumer.
 - Charts: verify real zeros, missing values, unique identities, readable exact values, and
   supported keyboard inspection. Read the visualization reference for encoding-specific checks.
+- Adaptive overlays: follow the same task in the desktop dialog and phone sheet. Open the
+  keyboard on the last field, show a validation message and scroll to the actions. Check that
+  the focused field and its feedback stay visible above the keyboard and any pinned footer.
+- Motion: reverse an expanding panel mid-transition, change steps quickly and jump directly
+  to a section by anchor. The final content, selection and focus should match the last input.
+  Enable reduced motion during playback and check that no heading or action stays hidden.

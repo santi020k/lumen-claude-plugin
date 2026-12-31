@@ -33,6 +33,16 @@ object needs its own boundary. Keep layout CSS local to the composition, using p
 custom properties from the installed version. Keep DOM and focus order meaningful as columns fold.
 Choose preset typography and density after the hierarchy reads clearly, then tune semantic colors.
 
+For a storefront, give the product a clear silhouette. Keep decorative dots behind the
+photograph and leave quiet space around the price and action. On phones, crop the backdrop
+first and keep the subject intact. In a working view, reserve motion for a change the user
+needs to follow, such as a pending save resolving into its result.
+
+For a Dot Studio composition, use `DotScene` or `DotSequence`. In Astro and React 7.2, pass the
+project to `config`. Use `paused` to freeze the current frame or `position` from 0 to 1 to hold
+a specific point across layers. Compare the same position before and after a layout change.
+Keep meaningful titles and actions outside the decorative scene.
+
 ## Semantic Color Contract
 
 Use these public tokens:
